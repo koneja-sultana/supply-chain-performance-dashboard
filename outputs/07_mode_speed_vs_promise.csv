@@ -1,0 +1,5 @@
+shipping_mode,order_items,avg_scheduled_days,avg_real_days,avg_delay_days,late_pct,early_pct,real_days_vs_standard,promised_days_vs_standard
+Same Day,9293,0.0,0.48,0.48,47.9,0.0,-3.51,-4.0
+First Class,26513,1.0,2.0,1.0,100.0,0.0,-1.99,-3.0
+Second Class,33806,2.0,3.99,1.99,79.8,0.0,-0.0,-2.0
+Standard Class,103153,4.0,3.99,-0.01,39.8,40.3,0.0,0.0

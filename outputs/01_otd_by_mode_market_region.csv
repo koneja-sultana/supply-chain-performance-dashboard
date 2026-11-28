@@ -1,0 +1,93 @@
+shipping_mode,market,region,order_items,on_time_pct,avg_delay_days,avg_delay_when_late,worst_rank
+First Class,LATAM,Central America,4185,0.0,1.0,1.0,1
+First Class,Europe,Western Europe,4107,0.0,1.0,1.0,2
+First Class,LATAM,South America,2154,0.0,1.0,1.0,3
+First Class,Pacific Asia,Southeast Asia,1482,0.0,1.0,1.0,4
+First Class,Europe,Southern Europe,1462,0.0,1.0,1.0,5
+First Class,Europe,Northern Europe,1361,0.0,1.0,1.0,6
+First Class,Pacific Asia,Oceania,1270,0.0,1.0,1.0,7
+First Class,Pacific Asia,South Asia,1240,0.0,1.0,1.0,8
+First Class,LATAM,Caribbean,1132,0.0,1.0,1.0,9
+First Class,USCA,West of USA,1072,0.0,1.0,1.0,10
+First Class,USCA,East of USA,1050,0.0,1.0,1.0,11
+First Class,Pacific Asia,Eastern Asia,989,0.0,1.0,1.0,12
+First Class,USCA,US Center,951,0.0,1.0,1.0,13
+First Class,Pacific Asia,West Asia,947,0.0,1.0,1.0,14
+First Class,Europe,Eastern Europe,632,0.0,1.0,1.0,15
+First Class,USCA,South of USA,571,0.0,1.0,1.0,16
+First Class,Africa,North Africa,472,0.0,1.0,1.0,17
+First Class,Africa,West Africa,453,0.0,1.0,1.0,18
+Second Class,Pacific Asia,Eastern Asia,1341,16.8,2.11,2.53,19
+Second Class,USCA,South of USA,815,17.4,2.05,2.48,20
+Second Class,LATAM,Caribbean,1548,17.5,2.05,2.49,21
+Second Class,Africa,North Africa,590,18.1,1.98,2.42,22
+Second Class,Europe,Western Europe,5206,18.6,2.06,2.54,23
+Second Class,USCA,West of USA,1564,19.8,1.99,2.48,24
+Second Class,Pacific Asia,South Asia,1501,20.2,2.05,2.57,25
+Second Class,Pacific Asia,West Asia,1157,20.4,1.95,2.45,26
+Second Class,Pacific Asia,Southeast Asia,1753,20.4,1.95,2.45,27
+Second Class,Pacific Asia,Oceania,1965,20.5,1.92,2.42,28
+Second Class,Africa,West Africa,718,20.6,1.96,2.47,29
+Second Class,Europe,Southern Europe,1630,20.7,1.94,2.45,30
+Second Class,Europe,Northern Europe,1879,20.8,1.94,2.45,31
+Second Class,Africa,East Africa,353,21.0,1.93,2.45,32
+Second Class,LATAM,South America,2700,21.4,2.01,2.56,33
+Second Class,LATAM,Central America,5250,21.7,1.96,2.5,34
+Second Class,USCA,East of USA,1222,21.8,1.96,2.5,35
+Second Class,USCA,US Center,1163,22.2,1.92,2.46,36
+Second Class,Europe,Eastern Europe,755,23.4,1.92,2.51,37
+Same Day,Europe,Southern Europe,535,43.4,0.57,1.0,38
+Same Day,LATAM,South America,743,46.4,0.54,1.0,39
+Same Day,LATAM,Caribbean,428,47.7,0.52,1.0,40
+Same Day,Pacific Asia,South Asia,367,48.8,0.51,1.0,41
+Same Day,USCA,East of USA,397,49.6,0.5,1.0,42
+Same Day,Europe,Western Europe,1411,49.8,0.5,1.0,43
+Same Day,USCA,West of USA,411,50.1,0.5,1.0,44
+Same Day,Pacific Asia,Eastern Asia,391,50.6,0.49,1.0,45
+Same Day,LATAM,Central America,1357,52.0,0.48,1.0,46
+Standard Class,Africa,Central Africa,968,55.7,0.1,1.5,47
+Same Day,Pacific Asia,Southeast Asia,424,56.6,0.43,1.0,48
+Same Day,Pacific Asia,Oceania,611,57.0,0.43,1.0,49
+Standard Class,Pacific Asia,Central Asia,303,57.4,0.06,1.47,50
+Standard Class,USCA,East of USA,3948,58.4,0.06,1.52,51
+Standard Class,Africa,East Africa,1056,58.4,0.05,1.49,52
+Same Day,Europe,Northern Europe,502,59.0,0.41,1.0,53
+Standard Class,Europe,Eastern Europe,2222,59.1,0.03,1.55,54
+Standard Class,Pacific Asia,Southeast Asia,5477,59.2,-0.0,1.52,55
+Standard Class,Pacific Asia,Oceania,5887,59.5,0.02,1.5,56
+Standard Class,USCA,South of USA,2252,59.5,-0.02,1.52,57
+Standard Class,Europe,Western Europe,15143,59.8,-0.01,1.5,58
+Standard Class,LATAM,Central America,16382,59.9,0.0,1.51,59
+Standard Class,LATAM,South America,8587,60.0,-0.01,1.5,60
+Standard Class,Pacific Asia,South Asia,4347,60.3,-0.01,1.51,61
+Standard Class,Africa,Southern Africa,703,60.5,0.04,1.6,62
+Standard Class,USCA,US Center,3221,60.5,0.03,1.47,63
+Standard Class,Europe,Northern Europe,5666,60.5,-0.02,1.53,64
+Standard Class,Pacific Asia,West Asia,3364,60.6,-0.01,1.49,65
+Same Day,USCA,US Center,318,60.7,0.39,1.0,66
+Standard Class,USCA,West of USA,4548,60.8,-0.03,1.52,67
+Standard Class,Pacific Asia,Eastern Asia,4252,61.0,-0.02,1.53,68
+Standard Class,Africa,West Africa,2188,61.1,0.01,1.46,69
+Standard Class,Europe,Southern Europe,5403,61.7,-0.06,1.48,70
+Standard Class,Africa,North Africa,1839,62.0,-0.02,1.54,71
+Standard Class,LATAM,Caribbean,4843,63.2,-0.05,1.49,72
+Standard Class,USCA,Canada,554,70.0,-0.29,1.54,73
+First Class,Africa,Central Africa,278,0.0,1.0,1.0,
+First Class,Africa,East Africa,277,0.0,1.0,1.0,
+First Class,Africa,Southern Africa,195,0.0,1.0,1.0,
+First Class,Pacific Asia,Central Asia,63,0.0,1.0,1.0,
+First Class,USCA,Canada,170,0.0,1.0,1.0,
+Same Day,Africa,Central Africa,79,69.6,0.3,1.0,
+Same Day,Africa,East Africa,95,56.8,0.43,1.0,
+Same Day,Africa,North Africa,185,41.6,0.58,1.0,
+Same Day,Africa,Southern Africa,63,33.3,0.67,1.0,
+Same Day,Africa,West Africa,212,62.7,0.37,1.0,
+Same Day,Europe,Eastern Europe,176,63.6,0.36,1.0,
+Same Day,Pacific Asia,Central Asia,64,79.7,0.2,1.0,
+Same Day,Pacific Asia,West Asia,278,54.0,0.46,1.0,
+Same Day,USCA,Canada,29,75.9,0.24,1.0,
+Same Day,USCA,South of USA,217,53.9,0.46,1.0,
+Second Class,Africa,Central Africa,291,17.2,2.13,2.57,
+Second Class,Africa,Southern Africa,139,26.6,1.91,2.61,
+Second Class,Pacific Asia,Central Asia,112,9.8,2.22,2.47,
+Second Class,USCA,Canada,154,18.8,2.13,2.62,

@@ -1,0 +1,243 @@
+<!-- mobile-friendly:start -->
+<style>
+/* Mobile-friendly additions: single column, no page-level horizontal scroll, readable charts. */
+html{-webkit-text-size-adjust:100%}
+img,video{max-width:100%;height:auto}
+.back-bar{position:sticky;top:0;z-index:1000;padding:0 14px!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.back-bar a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin-left:-6px;color:#fff;font-weight:600}
+.tbl-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl-scroll table{white-space:nowrap}
+.js-plotly-plot,.plotly-graph-div{max-width:100%}
+@media (max-width:768px){.modebar-container{display:none!important}}
+@media (max-width:768px){
+ .kpis,.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .grid{grid-template-columns:minmax(0,1fr)!important}
+ .grid>*,.kpis>*,.cards>*{min-width:0}
+ .wide,.card.wide,.panel.wide{grid-column:1/-1!important}
+ .kpis>*,.cards>*{overflow-wrap:anywhere}
+ .kpi .v,.kv,.val,.v{font-size:22px!important}
+ .kpi .l,.kl,.lab,.l{font-size:12px!important}
+ .kpi .n,.kn{font-size:12px!important}
+ h1{font-size:20px!important;line-height:1.25;overflow-wrap:anywhere}
+ .sub,p.s,.note,footer{overflow-wrap:anywhere}
+ select{min-height:44px;font-size:16px!important}
+ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+ .chart,.chart.short{height:360px!important}
+ .panel,.card{overflow:hidden}
+}
+@media (max-width:480px){
+ body{overflow-wrap:break-word}
+}
+</style>
+<script>
+(function(){
+ if(window.__mobileFriendly||!window.Plotly) return; window.__mobileFriendly=true;
+ var BP=768, P=window.Plotly, REACT=P.react;
+ function isMobile(){return window.innerWidth<=BP;}
+ function gds(){return Array.prototype.slice.call(document.querySelectorAll('.js-plotly-plot'));}
+ function clone(o){return o===undefined?null:JSON.parse(JSON.stringify(o));}
+ function get(o,path){var p=path.split('.');for(var i=0;i<p.length;i++){if(o==null)return undefined;o=o[p[i]];}return o;}
+ function plain(t){return String(t).replace(/<[^>]*>/g,'');}
+ function maxLen(a){return Array.prototype.reduce.call(a,function(m,s){return Math.max(m,plain(s).length);},0);}
+ // Insert <br> so long titles/labels wrap; tags are kept, an existing <br> resets the count.
+ function wrap(text,max){
+  if(typeof text!=='string')return text;
+  var line=0,out='';
+  text.split(/(<[^>]*>)/).forEach(function(t){
+   if(/^<[^>]*>$/.test(t)){out+=t; if(/^<br\s*\/?>$/i.test(t))line=0; return;}
+   t.split(/( )/).forEach(function(w){
+    if(w===' '){ if(line>0&&line<max){out+=' ';line+=1;} return;}
+    if(!w)return;
+    if(line>0&&line+w.length>max){out=out.replace(/ $/,'')+'<br>';line=0;}
+    out+=w;line+=w.length;
+   });
+  });
+  return out;
+ }
+ function wrapv(v){return (Array.isArray(v)||(v&&typeof v==='object'&&v.bdata))?[v]:v;}
+ function transpose(m){var r=[];for(var j=0;j<m[0].length;j++){r.push([]);for(var i=0;i<m.length;i++)r[j].push(m[i][j]);}return r;}
+ function arr2(m){return Array.prototype.map.call(m,function(r){return Array.prototype.slice.call(r);});}
+ function cats(gd,axis,flip){
+  if(flip)axis=axis==='x'?'y':'x';
+  var seen=[],ori=axis==='y'?'h':'v';
+  gd._fullData.forEach(function(t){
+   var a=t[axis]; if(!a||!a.length||typeof a==='string')return;
+   if(t.type==='bar'&&(t.orientation||'v')!==ori)return;
+   if(t.type==='funnel'&&axis!=='y')return;
+   Array.prototype.forEach.call(a,function(v){if(typeof v==='string'&&seen.indexOf(v)<0)seen.push(v);});
+  });
+  return seen;
+ }
+ function legendRows(gd,w){
+  var names=gd._fullData.filter(function(t){return t.showlegend!==false&&t.name&&t.visible!==false;}).map(function(t){return t.name;});
+  if(!names.length||!gd._fullLayout.showlegend)return 0;
+  var rows=1,used=0,avail=w-24;
+  names.forEach(function(n){var need=n.length*6.6+44; if(used+need>avail&&used>0){rows++;used=0;} used+=need;});
+  return rows;
+ }
+ // ---- narrow layout: returns {u: relayout update, mods: [{i, props}] restyle updates}
+ function mobileSpec(gd){
+  var w=gd.parentNode.clientWidth||window.innerWidth-24, fl=gd._fullLayout, u={}, mods=[];
+  var title=gd.__origTitle, origH=gd.__origH;
+  // heatmaps with many columns and few rows are transposed so every cell is readable
+  var hm=gd._fullData.filter(function(t){return t.type==='heatmap';})[0];
+  var flip=false, nx=0, ny=0;
+  if(hm){ny=hm.z.length;nx=hm.z[0].length; flip=nx>12&&ny<=6;}
+  var xl=cats(gd,'x',flip), yl=cats(gd,'y',flip);
+  var many=Math.max(xl.length,yl.length);
+  var H=Math.max(320,Math.min(origH,380));
+  if(many>12)H=Math.max(H,440);
+  if(hm&&flip)H=Math.max(H,Math.min(540,many*17+170));
+  u.height=H; u.autosize=true; u.width=null; u.dragmode=false; u['font.size']=12;
+  var ch=Math.floor((w-24)/7.1), tl=title?wrap(title,ch):'', tLines=title?tl.split('<br>').length:0;
+  if(title){u['title.text']=tl;u['title.font.size']=14;u['title.x']=0;u['title.xanchor']='left';u['title.y']=1;u['title.yanchor']='top';u['title.yref']='container';u['title.pad.t']=tLines>1?20:12;u['title.pad.l']=0;}
+  var t=title?(16+tLines*18+(tLines>1?16:8)):14;
+  var xt=get(gd.layout,'xaxis.title.text')||null, yt=get(gd.layout,'yaxis.title.text')||null;
+  if(flip){var tmp=xt;xt=yt;yt=tmp;}
+  var xcat=get(fl,'xaxis.type')==='category'||(flip&&get(fl,'yaxis.type')==='category')||(hm&&!flip&&get(fl,'xaxis.type')==='category');
+  var plotWguess=w-(yl.length?Math.min(maxLen(yl),16)*6.2+20:50)-14;
+  var rot=false, xwrap=false, xtick=26;
+  if(xcat&&xl.length){
+   var availW=plotWguess/xl.length, need=maxLen(xl)*6.2;
+   if(need>availW){
+    if(xl.length<=6){xwrap=true; var cw=Math.max(6,Math.floor(availW/6.4)); var lines=Math.max.apply(null,xl.map(function(s){return wrap(s,cw).split('<br>').length;}));
+     }
+    else rot=true;
+   }
+  }
+  var xtick=rot?(Math.min(maxLen(xl),16)*5.4+18):(xwrap?lines*14+14:26);
+  if(rot){u['xaxis.tickangle']=-45; if(xl.length>14)u['xaxis.nticks']=Math.min(10,get(gd.layout,'xaxis.nticks')||10);}
+  if(xwrap){var ak=flip?'xaxis':'xaxis'; u['xaxis.tickmode']='array'; u['xaxis.tickvals']=xl; u['xaxis.ticktext']=xl.map(function(s){return wrap(s,cw);}); u['xaxis.tickangle']=0;}
+  var cols=Math.max(12,Math.floor((w-40)/6.4));
+  var xtLines=xt?Math.max(1,Math.ceil(plain(xt).length/cols)):0;
+  if(xt&&xtLines>1){u[flip?'yaxis.title.text':'xaxis.title.text']=wrap(xt,cols);}
+  var xtSpace=xt?xtLines*15+10:0;
+  var lr=legendRows(gd,w), legSpace=lr?lr*22+8:0;
+  var cbSpace=0;
+  var b=xtick+xtSpace+legSpace+cbSpace+8;
+  u.margin={l:8,r:14,t:t,b:b,pad:0};
+  u['xaxis.automargin']=false; u['yaxis.automargin']=true;
+  u['xaxis.tickfont.size']=11; u['yaxis.tickfont.size']=11; u['xaxis.title.font.size']=12; u['yaxis.title.font.size']=12;
+  if(lr){u['legend.orientation']='h';u['legend.x']=0;u['legend.xanchor']='left';u['legend.yref']='container';u['legend.y']=0;u['legend.yanchor']='bottom';u['legend.font.size']=12;}
+  var plotH=H-t-b;
+  // y axis: wrap long category labels instead of squeezing the plot
+  var ylabs=flip?xl.length&&cats(gd,'x'):yl;
+  var ycat=flip?cats(gd,'x'):yl;
+  if(ycat.length&&maxLen(ycat)>16&&(flip||get(fl,'yaxis.type')==='category')){
+   u['yaxis.tickmode']='array';u['yaxis.tickvals']=ycat;u['yaxis.ticktext']=ycat.map(function(s){return wrap(s,18);});
+  }
+  var yLabelPx=ycat.length?Math.min(maxLen(ycat),18)*6.2+24:50;
+  gd._fullData.forEach(function(tr,i){
+   var m=null;
+   if(tr.type==='funnel'&&tr.text){m={text:Array.prototype.map.call(tr.text,function(s){return String(s).replace(/\s*\|\s*/,'<br>');}),'textfont.size':12};}
+   else if(tr.type==='heatmap'){
+    var cellW=(w-yLabelPx-14)/(flip?ny:nx);
+    m={'colorbar.thickness':10,'colorbar.len':0.85,'colorbar.title.text':'','colorbar.tickfont.size':11,'colorbar.xpad':4};
+    if(flip){
+     var z=arr2(tr.z), tx=tr.text?arr2(tr.text):null, cd=tr.customdata?arr2(tr.customdata):null;
+     m.x=Array.prototype.slice.call(tr.y); m.y=Array.prototype.slice.call(tr.x); m.z=transpose(z);
+     if(tx)m.text=transpose(tx); if(cd)m.customdata=transpose(cd);
+    }
+    if(tr.texttemplate&&cellW<30)m.texttemplate='';
+    else if(tr.texttemplate)m['textfont.size']=11;
+   }
+   else if(tr.type==='bar'&&tr.orientation==='h'&&tr.textposition==='outside'&&tr.text){
+    // widen the value axis so outside labels are not clipped
+    var mx=Math.max.apply(null,Array.prototype.map.call(tr.x,Number)), tp=maxLen(tr.text)*6.4+10, plotW=w-yLabelPx-14;
+    var K=Math.max(1.15,1/Math.max(.35,1-tp/plotW));
+    u['xaxis.range']=[0,mx*K]; u['xaxis.autorange']=false; gd.__rangeSet=true;
+   }
+   else if(tr.type==='bar'&&tr.textposition==='inside'){m={insidetextorientation:'horizontal'};}
+   if(m){
+    if(m.hasOwnProperty('textfont.size')===false&&tr.type==='funnel'){}
+    mods.push({i:i,props:m});
+   }
+  });
+  if(flip){u['xaxis.tickangle']=rot?-45:0;}
+  return {u:u,mods:mods,H:H,flip:flip};
+ }
+ function applyOne(gd,mobile){
+  if(!gd.layout||!gd._fullLayout) return Promise.resolve();
+  var state=mobile?('m'+Math.round(gd.parentNode.clientWidth/20)):'d';
+  if(gd.__state===state) return Promise.resolve();
+  if(!gd.__orig){
+   gd.__origTitle=get(gd.layout,'title.text')||null;
+   gd.__origH=gd.layout.height||gd.clientHeight||340;
+   gd.__orig={height:clone(gd.layout.height),margin:clone(gd.layout.margin),legend:clone(gd.layout.legend),dragmode:clone(gd.layout.dragmode),
+    font:clone(gd.layout.font),title:clone(gd.layout.title),xaxis:clone(gd.layout.xaxis),yaxis:clone(gd.layout.yaxis)};
+   gd.__origTrace={}; gd.__origLayout=clone(gd.layout)||{}; gd.__origStyleH=gd.style.height; gd.__origParentH=gd.parentNode?gd.parentNode.style.height:'';
+  }
+  var chain=Promise.resolve();
+  if(mobile){
+   var spec=mobileSpec(gd);
+   gd.style.height=spec.H+'px';
+   if(/height:\s*(100%|\d+px)/.test(gd.parentNode.getAttribute('style')||''))gd.parentNode.style.height=spec.H+'px';
+   if(spec.flip){var ya=get(gd.__orig,'yaxis.autorange'); chain=chain.then(function(){return P.relayout(gd,{'xaxis.autorange':true,'yaxis.autorange':ya==='reversed'?'reversed':true});});}
+   spec.mods.forEach(function(md){
+    var keys=Object.keys(md.props);
+    if(!gd.__origTrace[md.i]){gd.__origTrace[md.i]={};}
+    keys.forEach(function(k){ if(!(k in gd.__origTrace[md.i])){var v=get(gd.data[md.i],k); gd.__origTrace[md.i][k]=v===undefined?null:clone(v);} });
+    chain=chain.then(function(){var up={};keys.forEach(function(k){up[k]=wrapv(md.props[k]);});return P.restyle(gd,up,[md.i]);});
+   });
+   gd.__state=state; gd.__changed=Object.keys(spec.u);
+   return chain.then(function(){return P.relayout(gd,spec.u);});
+  }
+  // back to desktop: restore the original layout and traces
+  if(!gd.__changed){gd.__state=state;return Promise.resolve();}
+  var o=gd.__orig;
+  gd.style.height=gd.__origStyleH; if(gd.parentNode)gd.parentNode.style.height=gd.__origParentH;
+  Object.keys(gd.__origTrace).forEach(function(i){
+   var up={},ot=gd.__origTrace[i];Object.keys(ot).forEach(function(k){up[k]=wrapv(ot[k]);});
+   chain=chain.then(function(){return P.restyle(gd,up,[+i]);});
+  });
+  gd.__state=state;
+  var back={autosize:true,width:null};
+  (gd.__changed||[]).forEach(function(k){var v=get(gd.__origLayout,k); back[k]=v===undefined?null:v;});
+  if(back.height===null&&gd.__origStyleH==='100%')back.height=450; // Plotly's default when the container has no fixed height
+  back.autosize=true; back.width=null; gd.__changed=null; gd.__origTrace={};
+  return chain.then(function(){return P.relayout(gd,back);});
+ }
+ var queue=Promise.resolve();
+ function run(){
+  var m=isMobile();
+  queue=queue.then(function(){
+   return gds().reduce(function(chain,gd){
+    return chain.then(function(){
+     gd._context.scrollZoom=false;
+     return Promise.resolve(applyOne(gd,m)).then(function(){return P.Plots.resize(gd);});
+    }).catch(function(e){console.error('mobile layout',e);});
+   },Promise.resolve());
+  });
+ }
+ var rt=null;
+ function onResize(){clearTimeout(rt);rt=setTimeout(run,120);}
+ window.addEventListener('resize',onResize);
+ window.addEventListener('orientationchange',onResize);
+ // Charts re-drawn by the page (fiscal-year dropdown) lose these tweaks: re-apply after every Plotly.react/newPlot.
+ ['react','newPlot'].forEach(function(fn){
+  var orig=P[fn]; if(typeof orig!=='function')return;
+  P[fn]=function(gd){
+   var el=typeof gd==='string'?document.getElementById(gd):gd;
+   if(el){el.__state=null;el.__orig=null;}
+   var r=orig.apply(P,arguments);
+   Promise.resolve(r).then(function(){ if(el&&isMobile()){queue=queue.then(function(){return applyOne(el,true);}).catch(function(e){console.error('mobile layout',e);});} });
+   return r;
+  };
+ });
+ // Tables scroll inside their own container, never the page.
+ Array.prototype.forEach.call(document.querySelectorAll('table'),function(t){
+  if(t.parentNode.classList.contains('tbl-scroll'))return;
+  var d=document.createElement('div');d.className='tbl-scroll';t.parentNode.insertBefore(d,t);d.appendChild(t);
+ });
+ // Back bar: full-bleed when the page body is padded.
+ var bar=document.querySelector('.back-bar');
+ function fixBar(){
+  if(!bar)return;
+  var cs=getComputedStyle(document.body), pt=parseFloat(cs.paddingTop)||0, pl=parseFloat(cs.paddingLeft)||0, pr=parseFloat(cs.paddingRight)||0;
+  bar.style.margin=(isMobile()&&(pt||pl))?('-'+pt+'px -'+pr+'px '+pt+'px -'+pl+'px'):'';
+ }
+ window.addEventListener('resize',fixBar); fixBar();
+ if(document.readyState==='complete')setTimeout(run,0); else window.addEventListener('load',function(){setTimeout(run,0);});
+})();
+</script>
+<!-- mobile-friendly:end -->

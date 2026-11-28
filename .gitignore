@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+# raw file is ~93 MB; rebuild it with scripts/01_download.py
+data/raw/DataCoSupplyChainDataset.csv
+# DuckDB working database is rebuilt by scripts/02_clean.py
+*.duckdb

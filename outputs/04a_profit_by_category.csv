@@ -1,0 +1,52 @@
+department_name,category_name,order_items,sales,profit,margin_pct,pct_items_loss_making,category_status,profit_rank
+Fan Shop,Fishing,16595,6637668.0,731576.0,11.0,18.4,Profitable,1
+Apparel,Cleats,23514,4244594.0,474630.0,11.2,18.7,Profitable,2
+Fan Shop,Camping & Hiking,13157,3946837.0,409896.0,10.4,18.9,Profitable,3
+Footwear,Cardio Equipment,11948,3533289.0,362985.0,10.3,18.7,Profitable,4
+Golf,Women's Apparel,20116,3011600.0,334336.0,11.1,18.6,Profitable,5
+Fan Shop,Water Sports,14880,2981851.0,308981.0,10.4,18.8,Profitable,6
+Fan Shop,Indoor/Outdoor Games,18470,2765543.0,302404.0,10.9,18.8,Profitable,7
+Apparel,Men's Footwear,21263,2763977.0,296711.0,10.7,18.8,Profitable,8
+Golf,Shop By Sport,10515,1253396.0,125077.0,10.0,19.6,Profitable,9
+Technology,Computers,425,637500.0,69232.0,10.9,16.0,Profitable,10
+Outdoors,Garden,466,248182.0,32750.0,13.2,17.0,Profitable,11
+Technology,Cameras,562,254046.0,29604.0,11.7,18.3,Profitable,12
+Outdoors,Electronics,1954,246918.0,27424.0,11.1,17.7,Profitable,13
+Apparel,Children's Clothing,622,222116.0,26727.0,12.0,18.6,Profitable,14
+Apparel,Crafts,458,211358.0,25474.0,12.1,19.2,Profitable,15
+Apparel,Women's Clothing,631,136182.0,18729.0,13.8,16.6,Profitable,16
+Golf,Girls' Apparel,1137,142987.0,16916.0,11.8,18.8,Profitable,17
+Outdoors,Accessories,1697,128074.0,15752.0,12.3,17.9,Profitable,18
+Discs Shop,Music,417,108691.0,14094.0,13.0,18.0,Profitable,19
+Outdoors,Golf Gloves,1029,111907.0,13654.0,12.2,16.4,Profitable,20
+Technology,Consumer Electronics,409,103428.0,12752.0,12.3,17.8,Profitable,21
+Fitness,Baseball & Softball,607,90523.0,12239.0,13.5,16.6,Profitable,22
+Outdoors,Golf Shoes,502,103591.0,11604.0,11.2,21.7,Profitable,23
+Fitness,Sporting Goods,336,110124.0,11241.0,10.2,17.0,Profitable,24
+Footwear,Electronics,1070,109919.0,11086.0,10.1,18.9,Profitable,25
+Outdoors,Kids' Golf Clubs,356,91341.0,9356.0,10.2,19.7,Profitable,26
+Health and Beauty,Health and Beauty,346,101392.0,9281.0,9.2,23.4,Profitable,27
+Footwear,Boxing & MMA,402,81727.0,7928.0,9.7,19.4,Profitable,28
+Outdoors,Golf Balls,1403,73118.0,7573.0,10.4,17.9,Profitable,29
+Outdoors,Trade-In,926,65571.0,7364.0,11.2,18.1,Profitable,30
+Discs Shop,DVDs,459,75450.0,7169.0,9.5,20.3,Profitable,31
+Fitness,Tennis & Racquet,314,42920.0,5970.0,13.9,19.1,Profitable,32
+Fitness,Hockey,588,46106.0,5968.0,12.9,18.0,Profitable,33
+Fan Shop,Hunting & Shooting,424,54668.0,5883.0,10.8,19.1,Profitable,34
+Outdoors,Women's Golf Clubs,170,42076.0,5372.0,12.8,16.5,Profitable,35
+Footwear,Fitness Accessories,296,34482.0,5287.0,15.3,15.2,Profitable,36
+Outdoors,Men's Golf Clubs,274,45891.0,5280.0,11.5,15.3,Profitable,37
+Fitness,Lacrosse,329,38015.0,4096.0,10.8,17.9,Profitable,38
+Fitness,Soccer,136,26272.0,3846.0,14.6,17.6,Profitable,39
+Pet Shop,Pet Supplies,472,39837.0,3505.0,8.8,20.6,Profitable,40
+Outdoors,Golf Apparel,429,33900.0,3399.0,10.0,19.3,Profitable,41
+Discs Shop,Video Games,804,31959.0,2521.0,7.9,21.8,Profitable,42
+Fitness,Basketball,64,26199.0,1910.0,7.3,15.6,Profitable,43
+Apparel,Men's Clothing,198,41748.0,1829.0,4.4,24.2,Profitable,44
+Outdoors,Golf Bags & Carts,61,10369.0,1810.0,17.5,9.8,Profitable,45
+Footwear,As Seen on TV!,66,19898.0,1449.0,7.3,19.7,Profitable,46
+Apparel,Baby,198,11698.0,1431.0,12.2,16.2,Profitable,47
+Fan Shop,Toys,507,5851.0,861.0,14.7,15.6,Profitable,48
+Book Shop,Books,391,12152.0,854.0,7.0,19.2,Profitable,49
+Discs Shop,CDs,263,2969.0,361.0,12.1,13.7,Profitable,50
+Footwear,Strength Training,109,54518.0,244.0,0.4,16.5,Profitable,51

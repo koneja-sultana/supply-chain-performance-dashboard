@@ -1,0 +1,5 @@
+shipping_mode,order_items,avg_scheduled_days,avg_real_days,sd_scheduled_days,sd_real_days,sd_delay_days,min_real_days,median_real_days,p90_real_days,max_real_days
+Same Day,9293,0.0,0.48,0.0,0.5,0.5,0,0.0,1.0,1
+First Class,26513,1.0,2.0,0.0,0.0,0.0,2,2.0,2.0,2
+Second Class,33806,2.0,3.99,0.0,1.414,1.414,2,4.0,6.0,6
+Standard Class,103153,4.0,3.99,0.0,1.419,1.419,2,4.0,6.0,6
